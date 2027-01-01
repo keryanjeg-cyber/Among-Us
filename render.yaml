@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: nightfall
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: tar xzf nightfall.tgz && npm ci --include=dev && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: NODE_VERSION
+        value: 22.24.0
+      - key: NIGHTFALL_CONSOLE_KEY
+        sync: false
